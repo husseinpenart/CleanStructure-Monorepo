@@ -188,11 +188,11 @@ npm install ../../packages/processes
 
 Do the same for Health and Blog.
 Run Projects
-# Run one project
+Run one project
 cd projects/Ecommerce
 npm run dev
 
-# Run all projects at once
+Run all projects at once
 cd cleanstructure
 npm run dev:all
 
