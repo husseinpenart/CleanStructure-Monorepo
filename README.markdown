@@ -256,4 +256,7 @@ import { authFlow } from '@processes/auth';
 - Shared code reusable across multiple applications
 - Centralized process management
 - Scalable for multiple teams and products
-- Easy dev experience with root scripts
+- Easy dev experience with root scripts 
+
+
+Author and Structurer  : Hussein Asadi  
