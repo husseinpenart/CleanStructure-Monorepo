@@ -3,10 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev:ecommerce": "cd projects/Ecommerce && npm run dev",
+    "dev:health": "cd projects/Health && npm run dev",
+    "dev:blog": "cd projects/Blog && npm run dev",
+    "dev:all": "concurrently \"npm run dev:ecommerce\" \"npm run dev:health\" \"npm run dev:blog\"",
+    "build:ecommerce": "cd projects/Ecommerce && npm run build",
+    "build:health": "cd projects/Health && npm run build",
+    "build:blog": "cd projects/Blog && npm run build",
+    "build:all": "npm run build:ecommerce && npm run build:health && npm run build:blog"
   },
   "dependencies": {
     "react": "19.2.0",

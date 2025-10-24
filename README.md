@@ -1,36 +1,222 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+CleanStructure Monorepo
+A lightweight Monorepo structure for managing multiple independent Next.js projects with shared code and process flows, without using NX or any other heavy monorepo tools.
+📌 What is CleanStructure?
+CleanStructure is a scalable project architecture for:
 
-## Getting Started
+Multiple independent Next.js projects in the same repository
+Shared UI components, libraries, and utilities
+Centralized process flows like authentication or order management
+Independent builds for each project
+Optional integration and reusable code without duplicating
 
-First, run the development server:
+This setup is ideal for teams working on multiple products that share functionality but need separate deployment pipelines.
+📁 Folder Structure
+cleanstructure/
+├─ node_modules/
+├─ packages/
+│  ├─ shared/          # Reusable components, helpers, API clients
+│  │  ├─ ui/
+│  │  ├─ lib/
+│  │  ├─ api/
+│  │  ├─ config/
+│  │  ├─ index.ts      # Entry point
+│  │  └─ package.json
+│  │
+│  └─ processes/       # Centralized process flows (Auth, Order, etc.)
+│     ├─ auth/
+│     ├─ order/
+│     ├─ index.ts
+│     └─ package.json
+│
+├─ projects/
+│  ├─ Ecommerce/       # E-commerce application
+│  │  ├─ src/
+│  │  │  ├─ app/
+│  │  │  │  ├─ globals.css
+│  │  │  │  ├─ layout.tsx
+│  │  │  │  ├─ page.tsx
+│  │  │  │  ├─ entities/
+│  │  │  │  ├─ blog/
+│  │  │  │  ├─ products/
+│  │  │  │  ├─ user/
+│  │  │  │  ├─ add-to-cart/
+│  │  │  │  ├─ auth/
+│  │  │  │  ├─ pages-compositions/
+│  │  │  │  │  ├─ CardPage.tsx
+│  │  │  │  │  ├─ HomePage.tsx
+│  │  │  │  │  ├─ ProductPage.tsx
+│  │  │  │  │  ├─ processes/
+│  │  │  │  │  ├─ auth/
+│  │  │  │  │  ├─ order/
+│  │  │  │  │  ├─ index.ts
+│  │  │  │  │  └─ next.config.ts
+│  │  │  └─ shared/
+│  │  │     ├─ widgets/
+│  │  │     └─ next.config.ts
+│  │  ├─ public/
+│  │  │  ├─ favicon.ico
+│  │  │  ├─ globals.css
+│  │  │  ├─ layout.tsx
+│  │  │  └─ page.tsx
+│  │  ├─ package.json
+│  │  └─ next.config.js
+│  │
+│  ├─ Health/          # Healthcare application
+│  │  ├─ src/
+│  │  │  ├─ app/
+│  │  │  │  ├─ globals.css
+│  │  │  │  ├─ layout.tsx
+│  │  │  │  ├─ page.tsx
+│  │  │  │  ├─ entities/
+│  │  │  │  ├─ blog/
+│  │  │  │  ├─ products/
+│  │  │  │  ├─ user/
+│  │  │  │  ├─ add-to-cart/
+│  │  │  │  ├─ auth/
+│  │  │  │  ├─ pages-compositions/
+│  │  │  │  │  ├─ CardPage.tsx
+│  │  │  │  │  ├─ HomePage.tsx
+│  │  │  │  │  ├─ ProductPage.tsx
+│  │  │  │  │  ├─ processes/
+│  │  │  │  │  ├─ auth/
+│  │  │  │  │  ├─ order/
+│  │  │  │  │  ├─ index.ts
+│  │  │  │  │  └─ next.config.ts
+│  │  │  └─ shared/
+│  │  │     ├─ widgets/
+│  │  │     └─ next.config.ts
+│  │  ├─ public/
+│  │  │  ├─ favicon.ico
+│  │  │  ├─ globals.css
+│  │  │  ├─ layout.tsx
+│  │  │  └─ page.tsx
+│  │  ├─ package.json
+│  │  └─ next.config.js
+│  │
+│  └─ Blog/            # Blog application
+│     ├─ src/
+│     │  ├─ app/
+│     │  │  ├─ globals.css
+│     │  │  ├─ layout.tsx
+│     │  │  ├─ page.tsx
+│     │  │  ├─ entities/
+│     │  │  ├─ blog/
+│     │  │  ├─ products/
+│     │  │  ├─ user/
+│     │  │  ├─ add-to-cart/
+│     │  │  ├─ auth/
+│     │  │  ├─ pages-compositions/
+│     │  │  │  ├─ CardPage.tsx
+│     │  │  │  ├─ HomePage.tsx
+│     │  │  │  ├─ ProductPage.tsx
+│     │  │  │  ├─ processes/
+│     │  │  │  ├─ auth/
+│     │  │  │  ├─ order/
+│     │  │  │  ├─ index.ts
+│     │  │  │  └─ next.config.ts
+│     │  └─ shared/
+│     │     ├─ widgets/
+│     │     └─ next.config.ts
+│     ├─ public/
+│     │  ├─ favicon.ico
+│     │  ├─ globals.css
+│     │  ├─ layout.tsx
+│     │  └─ page.tsx
+│     ├─ package.json
+│     └─ next.config.js
+│
+└─ package.json        # Root scripts for multi-project management
 
-```bash
+⚡ How It Works
+1. Independent Projects
+Each project (Ecommerce, Health, Blog) is a fully independent Next.js application:
+
+Own package.json, node_modules, next.config.js
+Separate dev and build pipelines
+Runs on different ports for development
+
+2. Shared Packages
+The packages/shared folder contains reusable code:
+
+UI components (Button, Modal, etc.)
+Helper libraries
+API clients
+Configuration constants
+
+Example usage:
+import { Button } from '@cleanstructure/shared/ui';
+import { apiClient } from '@cleanstructure/shared/api';
+
+3. Processes Packages
+The packages/processes folder contains centralized processes:
+
+Authentication flows
+Order flows
+Any other reusable business logic
+
+Example usage:
+import { authFlow } from '@cleanstructure/processes/auth';
+
+4. Root Scripts
+Root package.json contains scripts to manage all projects:
+{
+  "scripts": {
+    "dev:ecommerce": "cd projects/Ecommerce && npm run dev",
+    "dev:health": "cd projects/Health && npm run dev",
+    "dev:blog": "cd projects/Blog && npm run dev",
+    "dev:all": "concurrently \"npm run dev:ecommerce\" \"npm run dev:health\" \"npm run dev:blog\"",
+    "build:all": "npm run build:ecommerce && npm run build:health && npm run build:blog"
+  }
+}
+
+
+npm run dev:all → run all projects concurrently
+npm run build:all → build all projects independently
+
+🛠 Installation & Setup
+Install dependencies for shared packages:
+cd packages/shared
+npm install
+
+cd packages/processes
+npm install
+
+Install shared packages in each project:
+cd projects/Ecommerce
+npm install ../../packages/shared
+npm install ../../packages/processes
+
+Do the same for Health and Blog.
+Run Projects
+# Run one project
+cd projects/Ecommerce
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+# Run all projects at once
+cd cleanstructure
+npm run dev:all
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+📌 Optional: TypeScript Path Aliases
+To avoid long relative paths, you can define aliases in tsconfig.json:
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["../../packages/shared/*"],
+      "@processes/*": ["../../packages/processes/*"]
+    }
+  }
+}
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then import like this:
+import { Button } from '@shared/ui';
+import { authFlow } from '@processes/auth';
 
-## Learn More
+✅ Key Benefits
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Monorepo structure without NX or heavy tools
+Independent projects with isolated builds
+Shared code reusable across multiple applications
+Centralized process management
+Scalable for multiple teams and products
+Easy dev experience with root scripts
